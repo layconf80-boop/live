@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basira market bargain bot</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <label>Enter Your Offer:</label>
+    <input type="number" id="offer">
+    <button onclick="checkOffer()">Check Offer</button>
+
+    <h3 id="result"></h3>
+
+    <hr>
+
+    <button onclick="simulateRounds()">Simulate 5 Negotiation Rounds</button>
+
+    <div id="rounds"></div>
+
+    <script>
+
+        let askingPrice = 5000;
+        let minPrice = 3500;
+
+        // Task A
+        function checkOffer() {
+
+            let offer = Number(document.getElementById("offer").value);
+            let message = "";
+
+            if (offer >= askingPrice) {
+                message = "Deal! You go carry am go.";
+            }
+            else if (offer >= minPrice && offer < askingPrice) {
+                message = "Abeg add small money.";
+            }
+            else {
+                message = "Ah ah, that price too low o!";
+            }
+
+            document.getElementById("result").innerHTML = message;
+        }
+
+        // Task B
+        function simulateRounds() {
+
+            let output = "";
+            let offer = 2000;
+
+            for (let round = 1; round <= 5; round++) {
+
+                let message = "";
+
+                if (offer >= askingPrice) {
+                    message = "Deal! You go carry am go.";
+                }
+                else if (offer >= minPrice) {
+                    message = "Abeg add small money.";
+                }
+                else {
+                    message = "Ah ah, that price too low o!";
+                }
+
+                output +=
+                    "Round " + round +
+                    " | Offer: ₦" + offer +
+                    " | " + message + "<br>";
+
+                offer += 500;
+            }
+
+            document.getElementById("rounds").innerHTML = output;
+        }
+
+    </script>
+    
+
+</body>
+</html> 
+</body>
+</html>
